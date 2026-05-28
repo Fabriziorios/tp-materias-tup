@@ -1,0 +1,27 @@
+﻿@model List<Materias_tup.Models.Materia>
+
+<h1>Materias de TUP</h1>
+
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>Materia</th>
+            <th>Profesor</th>
+            <th>Alumnos inscriptos</th>
+            <th>Detalle</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var materia in Model)
+        {
+            <tr>
+                <td>@materia.Nombre</td>
+                <td>@materia.Profesor.Nombre @materia.Profesor.Apellido</td>
+                <td>@materia.Alumnos.Count</td>
+                <td>
+                    <a asp-action="Detalle" asp-route-id="@materia.Id">Ver detalle</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

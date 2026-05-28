@@ -1,0 +1,28 @@
+﻿@model Materias_tup.Models.Materia
+
+<h1>@Model.Nombre</h1>
+
+<h3>Profesor: @Model.Profesor.Nombre @Model.Profesor.Apellido</h3>
+
+<h3>Alumnos inscriptos:</h3>
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>Legajo</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var alumno in Model.Alumnos)
+        {
+            <tr>
+                <td>@alumno.NroLegajo</td>
+                <td>@alumno.Nombre</td>
+                <td>@alumno.Apellido</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index">← Volver al listado</a>
